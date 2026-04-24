@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UI CGPA Calculator (Colored Background)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #003366, #0055aa, #0077cc);
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 680px;
+            margin: auto;
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+        }
+        h2 {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        .logo {
+            display: block;
+            margin: auto;
+            width: 90px;
+        }
+        .course-row {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 8px;
+        }
+        input, select, button {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+        input.course-name {
+            flex: 2;
+        }
+        input.unit {
+            width: 80px;
+        }
+        select {
+            width: 90px;
+        }
+        button {
+            background: #002a5c;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #004080;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- UI LOGO -->
+    <img class="logo" 
+         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAYAAABJbGAbAAAACXBIWXMAAAsSAAALEgHS3X78AAAFJUlEQVR4nO3dMW7kQBiG4UPx/6+62u5QwDFi1Cdm42Hcps225y7sY9qsK0kGugHgdGXN53+38nJNmPR9UAAAAAAAAAAAAAAAAAAAAAADgRNPnXNmbqGZo4PM9XgS5aXoaZySUdkmUTkqZJSR5JlE5KmSUkcS5blsodE2mR7BncpsN1lsMnG/2YrRnsZ/HXXdK5vNn1vZ1tc665fb3e8Dqg3/vvXq/BK+f5dyFwch5bZG9hirtmHg56k97Ze3gSFG8s7DnN/SfXl7eEhD9n7CVx/gvBy06SnVAk0nnNAOkCTSeU0A6QJNJ5zQD5HnR+xHU8zE466+vWXT14FRrM8NTpvN8MPv+2Mvm7rB+g6u432qGZo4Hj0xw/Pq1npZp8dn4KJ6C5EUNEyadk6NkqTJp2To2SpMmnZODZKkyaTkOHSqTJp2To2SpMmnZOjZKkyaTkOHSqTJp2To2SpMmnZOjZKkwmMM1TN/OQvPsvBLmvBxxt29+rso/7t6r/Fars+Vx3GJ2VNivg393pvN28MfeRvDDOZz7eGRIDcN+xr3aMcMBXNte1qfN3AkvrT65y1vX6lzNN2O0oSb5tN3X2NDNzy7QJqzvE66QJqzvE66QJqzvE66QJqzuF+bLLfi5yRvCNrI6VxuGAaHo9dZYkTfLZNVYhk1WSGT1WI5NVkhk1WSGT1WI5NVkhkxSZ4fA6Y4ZPwAAAAAAAAAAAAAAAAAAAAAA8A3/Ba38nSxrdbKJAAAAAElFTkSuQmCC">
+    
+    <h2>University of Ibadan CGPA Calculator (5.0 System)</h2>
+
+    <div id="courses"></div>
+
+    <button onclick="addCourse()">Add Course</button>
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+    <button onclick="saveCourses()">Save Courses</button>
+    <button onclick="clearCourses()">Clear Saved</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function addCourse(name = "", units = "", grade = "5") {
+        const row = document.createElement("div");
+        row.className = "course-row";
+
+        row.innerHTML = `
+            <input type="text" placeholder="Course Name" class="course-name" value="${name}">
+            <input type="number" placeholder="Units" class="unit" value="${units}">
+            <select class="grade">
+                <option value="5" ${grade==5?"selected":""}>A (5)</option>
+                <option value="4" ${grade==4?"selected":""}>B (4)</option>
+                <option value="3" ${grade==3?"selected":""}>C (3)</option>
+                <option value="2" ${grade==2?"selected":""}>D (2)</option>
+                <option value="1" ${grade==1?"selected":""}>E (1)</option>
+                <option value="0" ${grade==0?"selected":""}>F (0)</option>
+            </select>
+        `;
+        document.getElementById("courses").appendChild(row);
+    }
+
+    function calculateCGPA() {
+        let units = document.querySelectorAll(".unit");
+        let grades = document.querySelectorAll(".grade");
+
+        let totalUnits = 0, totalPoints = 0;
+
+        for (let i=0; i < units.length; i++) {
+            let u = Number(units[i].value);
+            let g = Number(grades[i].value);
+
+            if (u > 0) {
+                totalUnits += u;
+                totalPoints += u * g;
+            }
+        }
+
+        if (totalUnits === 0) {
+            result.innerHTML = "Enter valid units!";
+            return;
+        }
+
+        let cgpa = (totalPoints / totalUnits).toFixed(2);
+        result.innerHTML = "Your CGPA is: " + cgpa;
+    }
+
+    function saveCourses() {
+        let names = document.querySelectorAll(".course-name");
+        let units = document.querySelectorAll(".unit");
+        let grades = document.querySelectorAll(".grade");
+
+        let data = [];
+
+        for (let i = 0; i < units.length; i++) {
+            data.push({
+                name: names[i].value,
+                units: units[i].value,
+                grade: grades[i].value
+            });
+        }
+
+        localStorage.setItem("ui_courses", JSON.stringify(data));
+        alert("Courses saved!");
+    }
+
+    function loadCourses() {
+        let saved = localStorage.getItem("ui_courses");
+
+        if (saved) {
+            JSON.parse(saved).forEach(c => 
+                addCourse(c.name, c.units, c.grade)
+            );
+        } else {
+            addCourse();
+        }
+    }
+
+    function clearCourses() {
+        localStorage.removeItem("ui_courses");
+        document.getElementById("courses").innerHTML = "";
+        addCourse();
+        alert("Saved data cleared!");
+    }
+
+    loadCourses();
+</script>
+
+</body>
+</html>
